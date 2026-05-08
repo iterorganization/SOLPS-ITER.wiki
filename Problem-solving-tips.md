@@ -67,24 +67,32 @@ If you are building the _triang.eir_ file by hand, keep in mind that the list of
 
 All triangle edges in **Eirene** that are part of the outer contour of the grid must also be part of a "non-standard" surface. This is either a physical wall element or an absorbing surface. Otherwise, **Eirene** will return this error. The quickest way to find information about a particular triangle is to use the `(I)nquire` function inside the _triang_ script, where you can input the triangle number and the script will return the location of the triangle vertices and its neighbors.
 
-Solved problem with running SOLPS-ITER: After a successful run, run.log contains complaints about some particles escaping
-Cause: The file input.dat was the old version before I performed the triangulation fix described in the previous solved problem.
+## Solved problem with running SOLPS-ITER:
 
-Solution: Make sure input.dat is up-to-date.
+### After a successful run, _run.log_ contains complaints about some particles escaping
 
-b2ag does not create a b2fgmtry file and seems stuck in an infinite loop
-This can happen if the cells near the targets are very thin. One way to get out of the infinite loop is to enforce a stricter matching criterion for cell vertices. This is done by means of the 'b2agfs_geom_match_dist' switch that can be added to the b2ag.dat file. Its default value is 1.0e-6. Choosing smaller values is likely to solve the problem.
+**Cause**: The file _input.dat_ was the old version before I performed the triangulation fix described in the previous solved problem.
 
-The fluxes I see in b2plot are not the same as those I extract from the main code. What is happening?
-In the main code, the fluxes are computed on cell faces (left and bottom sides). In b2plot, the fluxes are interpolated to cell centers, to facilitate their plotting with the same algorithm as other plasma quantities.
+**Solution**: Make sure _input.dat_ is up-to-date.
 
-I am meshing a DDN-up topology and the triangulation fails. The tria.ps file shows strange lines crossing the plasma. What is wrong?
+### **b2ag** does not create a _b2fgmtry_ file and seems stuck in an infinite loop
+
+This can happen if the cells near the targets are very thin. One way to get out of the infinite loop is to enforce a stricter matching criterion for cell vertices. This is done by means of the `b2agfs_geom_match_dist` switch that can be added to the _b2ag.dat_ file. Its default value is `1.0e-6`. Choosing smaller values is likely to solve the problem.
+
+### The fluxes I see in **b2plot** are not the same as those I extract from the main code. What is happening?
+
+In the main code, the fluxes are computed on cell faces (left and bottom sides). In **b2plot**, the fluxes are interpolated to cell centers, to facilitate their plotting with the same algorithm as other plasma quantities.
+
+### I am meshing a DDN-up topology and the triangulation fails. The _tria.ps_ file shows strange lines crossing the plasma. What is wrong?
+
 Independent of which X-point is active, in your DG model, for ALL double-null configurations, the ordering of the targets, when filling in the Target configuration table, should ALWAYS be:
 
 Target 1: HFS-down
 Target 2: HFS-up
 Target 3: LFS-up
 Target 4: LFS-down
-Grid coarsening with b2ag failed. What went wrong?
-It is possible to coarsen the grid produced by Carre in one or both of the radial and poloidal directions, by means of the nx and ny numbers in the b2ag.dat file. However, sometimes you will get the following error message "Cell merging failed because of mismatched types", which means that the code was attempting to merge cells belonging to different topological regions of the grid, like a core and an SOL cell across the separatrix, for instance. Thus, to avoid this error, one must make sure that the coarsening is done using common divisors for the sizes of all grid regions. Remember that coarsening the B2.5 grid means you will also need to rebuild the associated triangular grids for Eirene (fort.33, fort.34, and fort.35), by means of triang script.
+
+### Grid coarsening with **b2ag** failed. What went wrong?
+
+It is possible to coarsen the grid produced by **Carre** in one or both of the radial and poloidal directions, by means of the `nx` and `ny` numbers in the _b2ag.dat_ file. However, sometimes you will get the following error message "Cell merging failed because of mismatched types", which means that the code was attempting to merge cells belonging to different topological regions of the grid, like a core and an SOL cell across the separatrix, for instance. Thus, to avoid this error, one must make sure that the coarsening is done using common divisors for the sizes of all grid regions. Remember that coarsening the **B2.5** grid means you will also need to rebuild the associated triangular grids for **Eirene** (_fort.33_, _fort.34_, and _fort.35_), by means of _triang_ script.
 
