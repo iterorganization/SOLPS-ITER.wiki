@@ -1,6 +1,6 @@
 Welcome to the SOLPS-ITER wiki!
 
-This page is intended for code users to collate questions, tricks, bug reports, and suggestions for further code improvements or new features.
+These Wiki pages are intended for code users to collate questions, tricks, bug reports, and suggestions for further code improvements or new features.
 
 You will find most of the code documentation, including the Release Notes for new versions, in the _$SOLPSTOP/doc_ folder.
 
