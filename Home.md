@@ -16,6 +16,8 @@ When checking out the code for the first time, users are given the 3.0.10 _maste
 
 <img width="1187" height="406" alt="image" src="https://github.com/user-attachments/assets/04ace39b-7cf8-4aac-8168-337ea26d426a" />
 
+Another useful branch is **feature/CX-reactions** which is a derivative of the **3.0.10** _master_ branch, but in which the **Uinp** case build-up program will include, by default, all CX reactions between hydrogenic neutrals and impurity ions.
+  
 ## Naming conventions for SOLPS-ITER top directory
 
 Because of the way the `debug`, `mpi`, `openmp`, `ig`, etc... scripts work, one should not use the strings "_.debug_", "_.mpi_", "_.openmp_", "_.ig_", "_.tgt_", "_.hess_", or "_.adj_" as part of the name of the SOLPS-ITER top directory.
