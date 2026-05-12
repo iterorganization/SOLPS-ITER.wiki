@@ -6,7 +6,7 @@ You will find most of the code documentation, including the Release Notes for ne
 
 ## **Which branch for which code version?**
 
-There are currently 4 versions of the SOLPS-ITER code suite that are supported and maintained by the IO and meant for widespread public use. These are:
+There are currently 4 main versions of the SOLPS-ITER code suite that are supported and maintained by the IO and meant for widespread public use. These are:
 
 * The **3.0.10 master** version: This is the reference code version. Its code base is only updated once or twice a year, when a change in the input file formats triggers a version number change), or to accompany a major change in the IMAS infrastructure, or when a critical major bugfix is implemented. This version is the most suitable for users that want a stable code base for a long period of time while running a large set of related simulations, for example.
 * The **3.0.10 develop** version: This is the most current code version. It has a fast moving code base and contains all the latest bug fixes and new feature implementations. Bugs found in this version will be quickly addressed and fixed.
