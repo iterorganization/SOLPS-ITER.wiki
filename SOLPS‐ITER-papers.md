@@ -1,3 +1,5 @@
+When citing the SOLPS-ITER code, use Reference 3 from the list below. For the Wide Grids code version, cite Reference 11.
+
 1. D. Boeyaert, S. Carli, W. Dekeyser, S. Wiesen, and M. Baelmans, _Numerical implications of including drifts in SOLPS-ITER simulations of EAST_, Phys. Plasmas **31**, 023905 (2024) [https://doi.org/10.1063/5.0175163](https://doi.org/10.1063/5.0175163)
 1. D. Boeyaert, S. Carli, K. Ghoos, W. Dekeyser, S. Wiesen and M. Baelmans, _Numerical error analysis of SOLPS-ITER simulations of EAST_, Nucl. Fusion **63** (1), 016005 (2023) [https://iopscience.iop.org/article/10.1088/1741-4326/aca0ab](https://iopscience.iop.org/article/10.1088/1741-4326/aca0ab)
 1. X. Bonnin, W. Dekeyser, R. Pitts, D. Coster, S. Voskoboynikov and S. Wiesen, _Presentation of the new SOLPS-ITER code package for tokamak plasma edge modelling_, Plasma and Fusion Research **11**, 1403102 (2016) [https://doi.org/10.1585/pfr.11.1403102](https://doi.org/10.1585/pfr.11.1403102)
