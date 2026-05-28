@@ -133,3 +133,10 @@ There is a known issue that, for cases with species with very low density (like 
 **Cause**: This is a side-effect of the level of accuracy with which the data in `b2fstati/e` are written. By default, it is to 8 significant digits. But there is a (hidden) switch to change that to more (or less) as you want.
 
 **Solution**: The switch is hard-coded as `ifmt=1` in `cfwure.F`. You can change it to `ifmt=0` and see how the restart residual decreases after that (on the second cycle, after a new `b2fstate` file has been written and can be used as the new initial state with higher precision). An example of such a switch change can be found in the CI test script https://github.com/iterorganization/SOLPS-ITER/blob/703210201feed52981aa26251a3d9562c7a014dd/scripts/SOLPS-ITER_CI_test#L121 .
+
+### The code complains about supra-luminal velocities
+
+**Cause**: At least one of the velocity fields contains a cell where the absolute velocity is larger than the speed of light
+
+If supra-luminal velocities occur when turning on drifts, even with very small multipliers, the problem is likely in your grid. Look near the core boundary, for the cells immediately next to the cut(s). These are often very narrow and the derivatives there can go crazy (because the denominators are too small) leading to erroneous values. I suggest running for a little bit, well before the error message appears, and then plotting along the innermost core ring, the values of the electron parallel velocity `ue`, to check for this. If you see a spike there, then consider rebuilding your grid with a larger `pasmin` value.
+ 
