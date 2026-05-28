@@ -19,6 +19,10 @@ If cropping the equilibrium file is not possible, or there is no additional X-po
 
 **Solution**: Click `Variables - Remove - Extra targets for DN`.
 
+### I am trying to model a linear device with a single target and the plasma flowing on the opposite side
+
+**Solution**: The standard way to establish a single-target case is to run `DivGeo` like for a two targets case. For the side where the plasma comes in, you change the `Target Specification` **Eirene** switches to be a reflecting wall surface (or whatever else works for you there) and then you will modify the boundary condition in `b2.boundary.parameters` for that side from a sheath boundary condition to a plasma incoming flux (or whatever else you want).
+
 ## Solved problem with Carre:
 
 ### When I try to input a refined `pasmin` during _carre -_, it sets the `pasmin` to some strange value, like 10^-20
@@ -90,4 +94,20 @@ Target 4: LFS-down
 
 It is possible to coarsen the grid produced by **Carre** in one or both of the radial and poloidal directions, by means of the `nx` and `ny` numbers in the _b2ag.dat_ file. However, sometimes you will get the following error message "Cell merging failed because of mismatched types", which means that the code was attempting to merge cells belonging to different topological regions of the grid, like a core and an SOL cell across the separatrix, for instance. Thus, to avoid this error, one must make sure that the coarsening is done using common divisors for the sizes of all grid regions. Remember that coarsening the **B2.5** grid means you will also need to rebuild the associated triangular grids for **Eirene** (_fort.33_, _fort.34_, and _fort.35_), by means of _triang_ script.
 
+### Sources in the ion heat equation become too large. How can I prevent it?
 
+**Problem**: I am running a `D+Ne` case which, after some running apparently smooth, suddenly crashes. After some preliminary diagnostics, I see that the crash corresponds to a blowing-up of some tally traces, all more or less related to sources in the ion heat equation. Moreover, the problem seems to originate from the core region (it is a standard SN case). Some trial-and-error tests, told me that increasing the radial viscosity seems to lessen the problem.
+
+**Possible solutions**:
+* Switch on the Mach number limiters (`ion_vlct_restrict` switch).
+* Switch off the viscos heating terms
+* Increase the minimum density for the impurities
+There is a known issue that, for cases with species with very low density (like the low ionization stages of heavy impurities near the core boundary of a hot plasma), their velocities, if not limited, can explode, and this will then appear as very large viscous heating terms in the ion heat equation, unless of course the viscous heating terms are turned off. We have found that this issue is mitigated if the densities of those rare species is not allowed to become too small.
+
+### I have a restart effect in my run's residuals
+
+**Problem**: I am working with a `D` only, fluid neutral run. I noticed that when I restart the run from its previous end state `b2fstate`, the residuals are a factor 100 higher than at the end of the previous run and require a few hundred iterations until they are back at the original level. Is this behaviour normal?
+
+**Cause**: This is a side-effect of the level of accuracy with which the data in `b2fstati/e` are written. By default, it is to 8 significant digits. But there is a (hidden) switch to change that to more (or less) as you want.
+
+**Solution**: The switch is hard-coded as `ifmt=1` in `cfwure.F`. You can change it to `ifmt=0` and see how the restart residual decreases after that (on the second cycle, after a new `b2fstate` file has been written and can be used as the new initial state with higher precision). An example of such a switch change can be found in the CI test script https://github.com/iterorganization/SOLPS-ITER/blob/703210201feed52981aa26251a3d9562c7a014dd/scripts/SOLPS-ITER_CI_test#L121 .
