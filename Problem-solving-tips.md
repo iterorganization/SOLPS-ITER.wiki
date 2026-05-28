@@ -67,8 +67,6 @@ If you are building the _triang.eir_ file by hand, keep in mind that the list of
 
 All triangle edges in **Eirene** that are part of the outer contour of the grid must also be part of a "non-standard" surface. This is either a physical wall element or an absorbing surface. Otherwise, **Eirene** will return this error. The quickest way to find information about a particular triangle is to use the `(I)nquire` function inside the _triang_ script, where you can input the triangle number and the script will return the location of the triangle vertices and its neighbors.
 
-## Solved problem with running SOLPS-ITER:
-
 ### After a successful run, _run.log_ contains complaints about some particles escaping
 
 **Cause**: The file _input.dat_ was the old version before I performed the triangulation fix described in the previous solved problem.
