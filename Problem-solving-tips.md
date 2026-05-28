@@ -100,7 +100,7 @@ It is possible to coarsen the grid produced by **Carre** in one or both of the r
 
 **Possible solutions**:
 * Switch on the Mach number limiters (`ion_vlct_restrict` switch).
-* Switch off the viscos heating terms
+* Switch off the viscous heating terms
 * Increase the minimum density for the impurities
 There is a known issue that, for cases with species with very low density (like the low ionization stages of heavy impurities near the core boundary of a hot plasma), their velocities, if not limited, can explode, and this will then appear as very large viscous heating terms in the ion heat equation, unless of course the viscous heating terms are turned off. We have found that this issue is mitigated if the densities of those rare species is not allowed to become too small.
 
