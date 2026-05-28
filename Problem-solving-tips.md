@@ -1,4 +1,4 @@
-## Solved problem with DivGeo:
+## Solved problems with DivGeo:
 
 ### After I import the equilibrium (_*.equ_) and the single null (SN) topology, the separatrix doesn't appear, only the divertor legs
 
@@ -12,6 +12,12 @@ Press `Enter` and then input the number of cells in the _R_ direction which are 
 Import the new equilibrium into **DivGeo** and check if you've cut away the secondary X-point. If your secondary X-point is in an area which you can't crop away in this simple manner, or there is another problem, consider importing one of the double-null topologies.
 
 If cropping the equilibrium file is not possible, or there is no additional X-point, and as a general rule, if the standard topology file does not produce the expected separatrix, one should try the other topology files available in the `Import - Topology` drop-down menu.
+
+### When I perform a variable check, IU and OU targets appear as wrong, even though I'm using single null topology
+
+**Cause**: You may have clicked `Variables - Add - Extra targets for DN` by accident.
+
+**Solution**: Click `Variables - Remove - Extra targets for DN`.
 
 ## Solved problem with Carre:
 
@@ -38,14 +44,6 @@ After changing `DEF_NLIM` to the desired value, recompile `SOLPS`.
 This error message also appears if `Commands>Simplify>Merge/Split Elements` is used to reduce the number of wall elements. The unused wall elements will appear in the statistics window (`Window>Statistics`) as "`unused numbers`". This can be easily fixed using:
 
 `Commands>Renumber Elements`
-
-## Solved problem with **DivGeo**:
-
-### When I perform a variable check, IU and OU targets appear as wrong, even though I'm using single null topology
-
-**Cause**: You may have clicked `Variables - Add - Extra targets for DN` by accident.
-
-**Solution**: Click `Variables - Remove - Extra targets for DN`.
 
 ## Solved problem with **EIRENE** triangulation:
 
