@@ -31,6 +31,28 @@ If cropping the equilibrium file is not possible, or there is no additional X-po
 
 **Solution:** Write `pasmin=1.0e-4`, not `pasmin=1e-4`. To correct an already written value, don't press `Backspace` but `Ctrl+H` to delete one character or `Ctrl+U` to clear the entire line.
 
+## Solved problem with Carre and Triang:
+
+### Carre and Triang do not start and report `internal consistency check` library errors
+
+**Cause**: This comes from an incompatibility between the `GR/0.0.94` GKS implementation and the one from the GLI module.
+
+**Solution**: We have found that linking to the GKS library from the a more modern `GR` implementation, such as `GR/0.56.0` or `GR/0.73.6`, works. At ITER this means having lines like
+
+```
+setenv GKSDIR /work/imas/opt/EasyBuild/software/GR/0.73.6-GCCcore-13.2.0
+setenv LD_LIBRARY_PATH ${GKSDIR}:${LD_LIBRARY_PATH}
+```
+in the `$SOLPSTOP/SETUP/setup.csh.ITER.ifort64` file and defining:
+
+```
+LD_GKS = -L${GKSDIR}/lib -lGKS -lgfortran -lX11 -lXt
+LIBGKS = ${GKSDIR}/lib/libGKS.so
+```
+in `$SOLPSTOP/SETUP/config.ITER.ifort64`.
+
+This issue also affects **Eirene** stand-alone runs when asking for graphical output. It does not affect coupled runs that skip the **Eirene** graphics. The problem appeared when the `GLI` and `GR` modules were rebuilt with `GCC/10.2.0`.
+
 ## Solved problem with EIRENE triangulation:
 
 ### _triang_ complains about having too many wall elements
