@@ -96,19 +96,4 @@ Target 4: LFS-down
 
 It is possible to coarsen the grid produced by **Carre** in one or both of the radial and poloidal directions, by means of the `nx` and `ny` numbers in the _b2ag.dat_ file. However, sometimes you will get the following error message "Cell merging failed because of mismatched types", which means that the code was attempting to merge cells belonging to different topological regions of the grid, like a core and an SOL cell across the separatrix, for instance. Thus, to avoid this error, one must make sure that the coarsening is done using common divisors for the sizes of all grid regions. Remember that coarsening the **B2.5** grid means you will also need to rebuild the associated triangular grids for **Eirene** (_fort.33_, _fort.34_, and _fort.35_), by means of _triang_ script.
 
-## Compilation tips
 
-### How can I speed up the SOLPS-ITER build?
-
-**Note:** This experimental feature currently exists only in the _feature/parallel_build_ fork.
-
-Use a top-level `-j` flag to run compilation in parallel across all submodules:
-
-```bash
-make -j $(nproc) solps
-make -j 16 solps_openmp
-```
-
-This lets GNU make's jobserver share compile jobs across **B2.5**, **Eirene**, **Carre**, **Uinp**, etc. simultaneously.  Typical speed-up on 32 cores: ~40% wall-clock reduction compared to the older `MAKE_OPTIONS=-j8` approach.
-
-**Note:** The older form `make MAKE_OPTIONS=-j8` is still supported but only parallelises _within_ each submodule — it does not share jobs across modules.
