@@ -45,8 +45,6 @@ This error message also appears if `Commands>Simplify>Merge/Split Elements` is u
 
 `Commands>Renumber Elements`
 
-## Solved problem with **EIRENE** triangulation:
-
 ### Running `t` in _triang_ throws out "self-intersecting structure" and then refuses to produce an output
 
 **Cause**: The line that marks the edges for **Eirene** computation area actually intersects itself.
