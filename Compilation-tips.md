@@ -16,5 +16,5 @@ This lets GNU make's jobserver share compile jobs across **B2.5**, **Eirene**, *
 ### Running in debug mode
 
 `b2run -d b2mn` means you want to run `b2mn` inside the debugger (defined by your `DBX` environment variable).
- While `set_debug ; b2run b2mn` will just run the `b2mn` executable compiled with the debug options, and built as `gmake solps_debug`.
+ While `set_debug ; b2run b2mn` will just run the `b2mn` executable compiled with the debug options, and built from `gmake solps_debug`.
 
