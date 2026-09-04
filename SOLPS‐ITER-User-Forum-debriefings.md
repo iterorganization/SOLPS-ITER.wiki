@@ -65,3 +65,4 @@
 * [74th User Forum](https://confluence.iter.org/spaces/IMP/pages/899363589/74th+SOLPS-ITER+User+Forum)
 * [75th User Forum](https://confluence.iter.org/spaces/IMP/pages/924552171/75th+SOLPS-ITER+User+Forum)
 * [76th User Forum](https://confluence.iter.org/spaces/IMP/pages/955224972/76th+SOLPS-ITER+User+Forum)
+* [77th User Forum](https://confluence.iter.org/spaces/IMP/pages/984581384/77th+SOLPS-ITER+User+Forum)
