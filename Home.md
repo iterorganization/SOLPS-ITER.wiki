@@ -4,7 +4,7 @@ These Wiki pages are intended for code users to collate questions, tricks, bug r
 
 You will find most of the code documentation, including the Release Notes for new versions, in the _$SOLPSTOP/doc_ folder.
 
-There is also a dedicated repository for tutorials and other help materials for beginners, which you find at iterorganization/SOLPS-Tutorials .
+There is also a dedicated repository for tutorials and other help materials for beginners, which you find as on the same iterorganization Github server as [SOLPS-Tutorials](https://github.com/iterorganization/SOLPS-Tutorials) .
 
 ## **Which branch for which code version?**
 
