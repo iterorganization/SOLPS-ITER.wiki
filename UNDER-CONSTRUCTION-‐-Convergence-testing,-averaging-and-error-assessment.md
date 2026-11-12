@@ -9,7 +9,16 @@ In the following sections we will lead you through the convergence monitoring an
 
 ## Monitoring the end of the initial phase of your run - running batch averages
 
-Before starting the averaging procedure, it is best to check whether your run is already reaching the statistically steady-state. If you start averaging too early, the average will take the solutions from the initial (transient) phase into account which renders the averaged solution less accurate than when starting after this initial phase is over.  
+Before starting the averaging procedure, it is best to check whether your run is already reaching the statistically steady-state. If you start averaging too early, the average will take the solutions from the initial (transient) phase into account which renders the averaged solution less accurate than when starting after this initial phase is over. 
+
+To check whether the initial state is over, you can run with batch averaging switched on. This means that while iterating results are averaged during a fixed number of iterations in a so-called batch. This is performed on the run without altering your iterations. 
+
+The batch averages can be switched on in **b2mn.dat** with:
+> 'b2mndt_av'                         '0'    # Not computing running averages yet
+
+>'b2mndt_av_ntim_batch'               '500'              # Computing batch averages over x iterations (default is x=500)
+
+>'b2mndt_av_batch_all'                '0'               # Use standard output (default); 1 is expert output (see report _ref_)
 
 ## Compute running averages for achieving more accurate results
 
