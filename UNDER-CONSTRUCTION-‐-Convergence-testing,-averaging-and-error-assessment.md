@@ -23,6 +23,21 @@ The batch averages can be switched on in **b2mn.dat** with:
 Also the EIRENE input-file needs to be checked, as it is important to have 1) switched off correlated sampling and 2) have rondomized seeds.To this end, the **input.dat** file needs to have:
 >  
 
+
+*** 1. Data for operating mode
+    -1     1    90 30800     1     1     0     1     0
+    -1     1     0     1     1     9     1     0     1
+TFFT**F** FFFFF TFFTF F
+
+***  6 : Volumetric recombination D
+FFFFF
+  7000    -1     6     1     0
+ 1.00000E+00 0.00000E+00     0     0     0     0     0     0     0     0
+... 
+
+*** 13. Data for nonlinear and time dep. option
+     0    -1
+
 ## Compute running averages for achieving more accurate results
 
 # Error assessment
