@@ -20,7 +20,8 @@ The batch averages can be switched on in **b2mn.dat** with:
 
 >'b2mndt_av_batch_all'                '0'               # Use standard output (default); 1 is expert output (see report _ref_)
 
-Also the EIRENE input-file 
+Also the EIRENE input-file needs to be checked, as it is important to have 1) switched off correlated sampling and 2) have rondomized seeds.To this end, the **input.dat** file needs to have:
+>  
 
 ## Compute running averages for achieving more accurate results
 
