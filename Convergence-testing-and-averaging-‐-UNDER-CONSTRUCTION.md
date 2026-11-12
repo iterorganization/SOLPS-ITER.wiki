@@ -1,0 +1,1 @@
+When running the SOLPS-code in its coupled version with EIRENE, residuals do not decrease monotonically as you would expect from the B2.5 finite volume solver. Instead the residuals get noisy due to the statistical errors in the sources that inherently come from the Monte Carlo approach in Eirene. 
