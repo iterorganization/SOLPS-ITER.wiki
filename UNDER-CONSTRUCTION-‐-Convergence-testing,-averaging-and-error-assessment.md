@@ -29,7 +29,7 @@ Also the EIRENE input-file needs to be checked, as it is important to have switc
 
 > TFFT**F** FFFFF TFFTF F
 
-Also all seeds for the particle trajectories need to be randomized. This means that a negative seed number needs to be set in the 2nd row of each primary source. As an example this is done below for the second integer in the 2nd row of the volumetric recombination source for D:
+Also all seeds for the particle trajectories need to be randomized. This means that a negative number for NINITL needs to be set in the 3rd row of each primary source. As an example this is done below for the second integer in the 3rd row of the volumetric recombination source for D:
 >*** 7. Data for primary sources, nstrai strata
 
 >     6
@@ -38,17 +38,18 @@ Also all seeds for the particle trajectories need to be randomized. This means t
 
 > 5.00000E-01
 
->***  6 : Volumetric recombination D
+>*  6 : Volumetric recombination D
 
 >FFFFF
 
 >  7000    **-1**     6     1     0
 >  1.00000E+00 0.00000E+00     0     0     0     0     0     0     0     0
 
- 
+In case the time-dependent and nonlinear options in block 13 are used the ININTL_READ parameter needs to be set to a negative number too. For illustration this is done in the example below, even if this block is not in use:
 
-*** 13. Data for nonlinear and time dep. option
-     0    -1
+>*** 13. Data for nonlinear and time dep. option
+
+>     0    **-1**
 
 ## Compute running averages for achieving more accurate results
 
