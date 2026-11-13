@@ -20,20 +20,32 @@ The batch averages can be switched on in **b2mn.dat** with:
 
 >'b2mndt_av_batch_all'                '0'               # Use standard output (default); 1 is expert output (see report _ref_)
 
-Also the EIRENE input-file needs to be checked, as it is important to have 1) switched off correlated sampling and 2) have rondomized seeds.To this end, the **input.dat** file needs to have:
->  
+Also the EIRENE input-file needs to be checked, as it is important to have switched off correlated sampling and have randomized seeds. To this end, the **input.dat** file needs to have NLCURR set to zero to switch correlated sampling off. This is done by putting in the 3rd line of block 1, the 5th logic to false (**F**):
+>  *** 1. Data for operating mode
 
+>     -1     1    90 30800     1     1     0     1     0
 
-*** 1. Data for operating mode
-    -1     1    90 30800     1     1     0     1     0
-    -1     1     0     1     1     9     1     0     1
-TFFT**F** FFFFF TFFTF F
+>     -1     1     0     1     1     9     1     0     1
 
-***  6 : Volumetric recombination D
-FFFFF
-  7000    -1     6     1     0
- 1.00000E+00 0.00000E+00     0     0     0     0     0     0     0     0
-... 
+> TFFT**F** FFFFF TFFTF F
+
+Also all seeds for the particle trajectories need to be randomized. This means that a negative seed number needs to be set in the 2nd row of each primary source. As an example this is done below for the second integer in the 2nd row of the volumetric recombination source for D:
+>*** 7. Data for primary sources, nstrai strata
+
+>     6
+
+>     6     6     6     6     6    -1
+
+> 5.00000E-01
+
+>***  6 : Volumetric recombination D
+
+>FFFFF
+
+>  7000    **-1**     6     1     0
+>  1.00000E+00 0.00000E+00     0     0     0     0     0     0     0     0
+
+ 
 
 *** 13. Data for nonlinear and time dep. option
      0    -1
