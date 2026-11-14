@@ -1,6 +1,6 @@
 When citing the open-source distribution of the SOLPS-ITER code, use Reference 4 from the list below.
 For the original SOLPS-ITER code, cite Reference 3.
-For the original Wide Grids code version, cite Reference 12.
+For the original Wide Grids code version, cite Reference 13.
 
 1. D. Boeyaert, S. Carli, W. Dekeyser, S. Wiesen, and M. Baelmans, _Numerical implications of including drifts in SOLPS-ITER simulations of EAST_, Phys. Plasmas **31**, 023905 (2024) [https://doi.org/10.1063/5.0175163](https://doi.org/10.1063/5.0175163)
 1. D. Boeyaert, S. Carli, K. Ghoos, W. Dekeyser, S. Wiesen and M. Baelmans, _Numerical error analysis of SOLPS-ITER simulations of EAST_, Nucl. Fusion **63** (1), 016005 (2023) [https://iopscience.iop.org/article/10.1088/1741-4326/aca0ab](https://iopscience.iop.org/article/10.1088/1741-4326/aca0ab)
