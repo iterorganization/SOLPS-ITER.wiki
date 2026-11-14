@@ -59,7 +59,7 @@ In case the time-dependent and nonlinear options in block 13 are used the ININTL
 
 ### Check the time evolution of the batch-averaged quantities
 
-After running the SOLPS-ITER code with the batch averaging and random-noise seeds on, the averaged quantities together with its standard deviation can be obtained from the netcfd file b2batch.nc by using `2dt_av tesepm_av` and `2dt_av tesepm_std, `2dt_av nasepi_av` and `2dt_av nasepi_std`, or `2dt_av nasepa_av` and `2dt_av nasepa_std`, etc. It should be noted that the standard deviation of these variables are a serious underestimation of the statistic error of the variable, due to the fact that the plasma variables at subsequent iterations are not independent and identically distributed samples, as is required to determine the statistic error of such a plasma variable. How to determine the statistical error will be explained in the last section.
+After running the SOLPS-ITER code with the batch averaging and random-noise seeds on, the averaged quantities together with its standard deviation can be obtained from the netcfd file b2batch.nc by using `2dt_av tesepm_av` and `2dt_av tesepm_std`, `2dt_av nasepi_av` and `2dt_av nasepi_std`, or `2dt_av nasepa_av` and `2dt_av nasepa_std`, etc. It should be noted that the standard deviation of these variables are a serious underestimation of the statistic error of the variable, due to the fact that the plasma variables at subsequent iterations are not independent and identically distributed samples, as is required to determine the statistic error of such a plasma variable. How to determine the statistical error will be explained in the last section.
 
 
 ## Compute running averages for achieving more accurate results
