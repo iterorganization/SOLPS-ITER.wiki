@@ -61,7 +61,20 @@ In case the time-dependent and nonlinear options in block 13 are used the ININTL
 
 After running the SOLPS-ITER code with the batch averaging and random-noise seeds on, the averaged quantities together with its standard deviation can be obtained from the netcfd file b2batch.nc by using `2dt_av tesepm_av` and `2dt_av tesepm_std`, `2dt_av nasepi_av` and `2dt_av nasepi_std`, or `2dt_av nasepa_av` and `2dt_av nasepa_std`, etc. It should be noted that the standard deviation of these variables are a serious underestimation of the statistic error of the variable, due to the fact that the plasma variables at subsequent iterations are not independent and identically distributed samples, as is required to determine the statistic error of such a plasma variable. How to determine the statistical error will be explained in the last section.
 
+_to be done: tell what to check_
+_to be done: give some more information on the batch averaging and on the std-values and how they depend on the batch numbers of iteration_
+
 
 ## Compute running averages for achieving more accurate results
 
+Once the batch averaged quantities show a stagnant behaviour, the averaging of all plasma state variables and the sources can start. 
+
+## Input
+
+This is done by adding the following input parameters in the b2mn.dat file: 
+
+
+
 # Error assessment
+
+_To do: document how b2ye works_ 
