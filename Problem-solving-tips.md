@@ -145,6 +145,7 @@ If the supra-luminal velocities are located in guard cells (or cells immediately
 If the supra-luminal velocities are located in the main plasma, but affect species that have very low densities at that location, then use the switch `b2usmo_aad0_boost0`, assigning it a value of order 1.0e-6, which will damp any numerical instability that may lead the velocity of that vanishingly thin species to explode. This switch is even more efficient if you also _decrease_ the `b2mndr_na_min` density floor.
 
 Other tricks that _may_ help:
+* Set the `b2siav_addvis` switch to `0.0` (default is `1.0`) if you do not have the viscosity-driven drifts terms turned on.
 * Reduce the timestep (either decrease `b2mndr_dtim` in `b2mn.dat` or set `DTMO` for the offending species and/or region to a value smaller than 1 in `b2.numerics.parameters`).
 * Turn off the momemtum equation for the offending species and/or region using the `solvemo` switch in `b2.numerics.parameters` (especially if the offending species is a dummy fluid neutral species). 
 * Try other values than the default 1.0e6 for the momentum under-relaxation factor (`b2npmo_rxg` in `b2mn.dat`).
